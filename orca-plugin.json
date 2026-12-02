@@ -1,0 +1,69 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "strange-life",
+  "name": "Strange Life · 奇特的一生",
+  "version": "0.4.1",
+  "description": "Lyubishchev pure-time ledger & local Orca Bot analytics with daily/weekly Markdown reviews and one-click Bot handoff. 《奇特的一生》纯时间统计与本机 Bot 复盘。",
+  "author": {
+    "name": "KDB-Wind",
+    "url": "https://github.com/KDB-Wind"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/KDB-Wind/strange-life",
+  "repository": "https://github.com/KDB-Wind/strange-life",
+  "icon": "assets/icon.png",
+  "engines": {
+    "orca": ">=1.4.274"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "strange-life",
+        "title": "Strange Life · 奇特的一生",
+        "icon": {
+          "path": "M12 5a8 8 0 1 0 0 16a8 8 0 1 0 0-16M10 2h4M12 2v3M18.2 6.8l1.3-1.3M12 9v4l3 2",
+          "viewBox": "0 0 24 24",
+          "mode": "stroke"
+        },
+        "entry": "panel/index.html",
+        "ui": "html"
+      }
+    ],
+    "commands": [
+      {
+        "id": "toggle-sidebar",
+        "title": "Strange Life: Toggle Sidebar · 奇特的一生切换右侧栏",
+        "when": "global",
+        "action": "sidebar.right.toggle"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "ledger-timer",
+        "icon": "gauge",
+        "text": "Strange Life",
+        "tone": "neutral",
+        "tooltip": "Strange Life · 奇特的一生 (click to toggle sidebar)",
+        "command": "toggle-sidebar"
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "path": "assets/today-dark.png",
+      "alt": "Strange Life Today panel in dark theme with three sample time entries",
+      "caption": "Today panel with sample time entries",
+      "theme": "dark"
+    },
+    {
+      "path": "assets/today-light.png",
+      "alt": "Strange Life Today panel in light theme with three sample time entries",
+      "caption": "Today panel with sample time entries",
+      "theme": "light"
+    }
+  ]
+}

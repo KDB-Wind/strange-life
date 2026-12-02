@@ -1,0 +1,29 @@
+{
+  "name": "strange-life",
+  "version": "0.4.1",
+  "private": true,
+  "description": "Lyubishchev pure-time ledger & local Orca Bot analytics for Orca",
+  "homepage": "https://github.com/KDB-Wind/strange-life",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KDB-Wind/strange-life.git"
+  },
+  "bin": {
+    "strange-life": "./bin/strange-life.mjs"
+  },
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "node --test \"verify/*.test.ts\"",
+    "verify": "node --test \"verify/*.test.ts\"",
+    "verify:local": "node verify/local-cli.ts"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.2",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
